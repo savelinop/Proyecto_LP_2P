@@ -1,0 +1,10 @@
+# Configuracion privada
+backend/config/database.local.php
+.env
+
+# Archivos cargados
+backend/uploads/
+
+# Dependencias del frontend
+node_modules/
+.expo/

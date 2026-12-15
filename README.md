@@ -93,12 +93,12 @@ Las rutas se encuentran dentro de backend/routes/.
 
 ### Geovanny Diaz
 
-- [ ] Pantalla principal del estudiante.
-- [ ] Publicación de objetos encontrados.
-- [ ] Búsqueda y filtrado de objetos.
-- [ ] Pantalla de detalles del objeto.
-- [ ] Componentes visuales reutilizables.
-- [ ] Sistema de diseño compartido.
+- [x] Pantalla principal del estudiante.
+- [x] Publicación de objetos encontrados.
+- [x] Búsqueda y filtrado de objetos.
+- [x] Pantalla de detalles del objeto.
+- [x] Componentes visuales reutilizables.
+- [x] Sistema de diseño compartido.
 
 ### Mateo Gallegos
 

@@ -11,6 +11,12 @@ import SesionPruebaScreen from '../screens/auth/SesionPruebaScreen';
 import SolicitudScreen from '../screens/solicitudes/SolicitudScreen';
 import MisSolicitudesScreen from '../screens/solicitudes/MisSolicitudesScreen';
 
+// Pantallas de objetos encontrados desarrolladas por Geovanny.
+import InicioScreen from '../screens/objetos/InicioScreen';
+import BuscarObjetosScreen from '../screens/objetos/BuscarObjetosScreen';
+import DetalleObjetoScreen from '../screens/objetos/DetalleObjetoScreen';
+import PublicarObjetoScreen from '../screens/objetos/PublicarObjetoScreen';
+
 // Permite conocer si existe un usuario autenticado.
 import { useAuth } from '../context/AuthContext';
 
@@ -64,14 +70,52 @@ export default function AppNavigator() {
 
           // Pantallas disponibles con una sesión activa.
           <>
-            {/* Pantalla temporal para comprobar la sesión. */}
+            {/* Pantalla inicial según el rol. */}
+            {usuario.rol === 'estudiante' ? (
+              <Stack.Screen
+                name="Inicio"
+                component={InicioScreen}
+                options={{
+                  title: 'ESPOL Lost & Found',
+                }}
+              />
+            ) : (
+              <>
+                {/* Temporal hasta integrar el panel de Mateo. */}
+                <Stack.Screen
+                  name="SesionPrueba"
+                  component={SesionPruebaScreen}
+                  options={{
+                    title: 'Administración',
+                    headerBackVisible: false,
+                    gestureEnabled: false,
+                  }}
+                />
+
+                {/* ESCRITURA: publicar un objeto encontrado. */}
+                <Stack.Screen
+                  name="PublicarObjeto"
+                  component={PublicarObjetoScreen}
+                  options={{
+                    title: 'Publicar objeto',
+                  }}
+                />
+              </>
+            )}
+
+            {/* LECTURA: búsqueda y detalle de objetos. */}
             <Stack.Screen
-              name="SesionPrueba"
-              component={SesionPruebaScreen}
+              name="BuscarObjetos"
+              component={BuscarObjetosScreen}
               options={{
-                title: 'Sesión de prueba',
-                headerBackVisible: false,
-                gestureEnabled: false,
+                title: 'Buscar objetos',
+              }}
+            />
+            <Stack.Screen
+              name="DetalleObjeto"
+              component={DetalleObjetoScreen}
+              options={{
+                title: 'Detalle del objeto',
               }}
             />
 
@@ -99,9 +143,6 @@ export default function AppNavigator() {
 
               </>
             )}
-
-            {/* Integración futura de Geovanny:
-                pantalla principal, búsqueda y detalles de objetos. */}
 
             {/* Integración futura de Mateo:
                 panel administrativo, gestión de solicitudes

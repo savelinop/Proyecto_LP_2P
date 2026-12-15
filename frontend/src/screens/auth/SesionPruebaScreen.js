@@ -80,64 +80,40 @@ export default function SesionPruebaScreen({ navigation }) {
               ? 'Panel administrativo pendiente de integración.'
               : 'Pantalla del estudiante pendiente de integración.'}
           </Text>
-            {/* Acceso temporal para probar el formulario de Steven. */}
-            {!esAdministrador && (
-            <Pressable
-                style={[
-                styles.button,
-                { marginBottom: 16 },
-                ]}
-                onPress={() =>
-                navigation.navigate('Solicitud', {
-                    objeto: {
-                    id_objeto: 1,
-                    nombre: 'Calculadora Casio',
-                    },
-                })
-                }
+          {/* Acceso del administrador a los objetos encontrados. */}
+          {esAdministrador && (
+            <>
+              <Pressable
+                style={[styles.button, { marginBottom: 16 }]}
+                onPress={() => navigation.navigate('PublicarObjeto')}
                 accessibilityRole="button"
-            >
-
+              >
                 <Ionicons
-                name="document-text-outline"
-                size={22}
-                color="#FFFFFF"
+                  name="add-circle-outline"
+                  size={22}
+                  color="#FFFFFF"
                 />
-
                 <Text style={styles.buttonText}>
-                Solicitar recuperación
+                  Publicar objeto
                 </Text>
+              </Pressable>
 
-            </Pressable>
-            )}
-
-
-            {/* Acceso temporal a la consulta de solicitudes de Steven. */}
-            {!esAdministrador && (
-            <Pressable
-                style={[
-                styles.button,
-                { marginBottom: 16 },
-                ]}
-                onPress={() =>
-                navigation.navigate('MisSolicitudes')
-                }
+              <Pressable
+                style={[styles.button, { marginBottom: 16 }]}
+                onPress={() => navigation.navigate('BuscarObjetos')}
                 accessibilityRole="button"
-            >
-
+              >
                 <Ionicons
-                name="clipboard-outline"
-                size={22}
-                color="#FFFFFF"
+                  name="search-outline"
+                  size={22}
+                  color="#FFFFFF"
                 />
-
                 <Text style={styles.buttonText}>
-                Mis solicitudes
+                  Ver objetos publicados
                 </Text>
-
-            </Pressable>
-            )}
-
+              </Pressable>
+            </>
+          )}
 
           {/* Finaliza la sesión y regresa al login. */}
           <Pressable

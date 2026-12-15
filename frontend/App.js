@@ -8,6 +8,7 @@ import { AuthProvider } from './src/context/AuthContext';
 import {
   SolicitudesProvider
 } from './src/context/SolicitudesContext';
+import { ObjetosProvider } from './src/context/ObjetosContext';
 
 // Componente principal de ESPOL Lost & Found.
 export default function App() {
@@ -19,10 +20,15 @@ export default function App() {
       {/* Comparte las solicitudes entre las pantallas. */}
       <SolicitudesProvider>
 
-        <StatusBar style="auto" />
+        {/* Comparte los objetos encontrados. */}
+        <ObjetosProvider>
 
-        {/* Administra la navegación general. */}
-        <AppNavigator />
+          <StatusBar style="auto" />
+
+          {/* Administra la navegación general. */}
+          <AppNavigator />
+
+        </ObjetosProvider>
 
       </SolicitudesProvider>
 

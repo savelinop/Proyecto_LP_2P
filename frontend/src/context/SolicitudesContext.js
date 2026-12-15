@@ -1,72 +1,49 @@
+import { createContext, useContext, useRef, useState } from 'react';
+import { cambiarEstado } from '../services/gestionSolicitudes.mjs';
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useRef,
-} from 'react';
-
-// Contexto para compartir las solicitudes de recuperación.
 const SolicitudesContext = createContext(null);
 
 export function SolicitudesProvider({ children }) {
-
-  // Almacena temporalmente las solicitudes creadas.
   const [solicitudes, setSolicitudes] = useState([]);
-
-  // Genera un identificador único para cada solicitud.
+  const actual = useRef([]);
   const siguienteId = useRef(1);
 
-  // ESCRITURA: registra una nueva solicitud simulada.
-  const crearSolicitud = (datos) => {
+  function guardar(lista) {
+    actual.current = lista;
+    setSolicitudes(lista);
+  }
 
-    const nuevaSolicitud = {
-      ...datos,
-      id_solicitud: siguienteId.current++,
-      estado: 'pendiente',
-      fecha_solicitud: new Date().toISOString(),
-    };
+  function crearSolicitud(datos) {
+    const nueva = { ...datos, id_solicitud: siguienteId.current++, estado: 'pendiente', fecha_solicitud: new Date().toISOString() };
+    guardar([nueva, ...actual.current]);
+    return nueva;
+  }
 
-    // Agrega la solicitud sin eliminar las anteriores.
-    setSolicitudes(prev => [
-      nuevaSolicitud,
-      ...prev,
-    ]);
+  function consultarMisSolicitudes(idUsuario) {
+    return solicitudes.filter(s => !s.demo && s.id_usuario === idUsuario);
+  }
 
-    return nuevaSolicitud;
-  };
+  function gestionarSolicitud(id, accion, cedula) {
+    const actualizada = cambiarEstado(actual.current.find(s => s.id_solicitud === id), accion, cedula);
+    guardar(actual.current.map(s => s.id_solicitud === id ? actualizada : s));
+    return actualizada;
+  }
 
-  // LECTURA: obtiene las solicitudes de un estudiante.
-  const consultarMisSolicitudes = (idUsuario) => {
-    return solicitudes.filter(
-      solicitud => solicitud.id_usuario === idUsuario
-    );
-  };
+  function cargarSolicitudesDemo() {
+    if (actual.current.length) return;
+    crearSolicitud({ demo: true, objeto: 'Calculadora Casio', nombre_completo: 'Estudiante de prueba A', cedula: '0000000001', descripcion: 'Calculadora negra con tapa', lugar_perdida: 'Laboratorio', fecha_perdida: '2026-12-12' });
+    crearSolicitud({ demo: true, objeto: 'Llaves', nombre_completo: 'Estudiante de prueba B', cedula: '0000000002', descripcion: 'Llavero azul con dos llaves', lugar_perdida: 'Biblioteca', fecha_perdida: '2026-12-12' });
+  }
 
-  // Proporciona las operaciones a las demás pantallas.
   return (
-    <SolicitudesContext.Provider
-      value={{
-        solicitudes,
-        crearSolicitud,
-        consultarMisSolicitudes,
-      }}
-    >
+    <SolicitudesContext.Provider value={{ solicitudes, crearSolicitud, consultarMisSolicitudes, gestionarSolicitud, cargarSolicitudesDemo }}>
       {children}
     </SolicitudesContext.Provider>
   );
 }
 
-// Hook personalizado para utilizar las solicitudes.
 export function useSolicitudes() {
-
   const contexto = useContext(SolicitudesContext);
-
-  if (!contexto) {
-    throw new Error(
-      'useSolicitudes debe utilizarse dentro de SolicitudesProvider'
-    );
-  }
-
+  if (!contexto) throw new Error('useSolicitudes debe utilizarse dentro de SolicitudesProvider');
   return contexto;
 }

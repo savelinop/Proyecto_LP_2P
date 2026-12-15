@@ -77,12 +77,20 @@ export default function SesionPruebaScreen({ navigation }) {
           {/* Informa que esta pantalla es provisional. */}
           <Text style={styles.description}>
             {esAdministrador
-              ? 'Panel administrativo pendiente de integración.'
+              ? 'Revisa solicitudes y consulta las entregas registradas.'
               : 'Pantalla del estudiante pendiente de integración.'}
           </Text>
           {/* Acceso del administrador a los objetos encontrados. */}
           {esAdministrador && (
             <>
+              <Pressable style={[styles.button, { marginBottom: 16 }]} onPress={() => navigation.navigate('GestionSolicitudes')} accessibilityRole="button">
+                <Ionicons name="clipboard-outline" size={22} color="#FFFFFF" />
+                <Text style={styles.buttonText}>Gestionar solicitudes</Text>
+              </Pressable>
+              <Pressable style={[styles.button, { marginBottom: 16 }]} onPress={() => navigation.navigate('HistorialEntregas')} accessibilityRole="button">
+                <Ionicons name="time-outline" size={22} color="#FFFFFF" />
+                <Text style={styles.buttonText}>Historial de entregas</Text>
+              </Pressable>
               <Pressable
                 style={[styles.button, { marginBottom: 16 }]}
                 onPress={() => navigation.navigate('PublicarObjeto')}

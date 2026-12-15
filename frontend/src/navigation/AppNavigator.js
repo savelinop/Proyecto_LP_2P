@@ -10,6 +10,7 @@ import SesionPruebaScreen from '../screens/auth/SesionPruebaScreen';
 // Pantallas de recuperación y consulta de solicitudes.
 import SolicitudScreen from '../screens/solicitudes/SolicitudScreen';
 import MisSolicitudesScreen from '../screens/solicitudes/MisSolicitudesScreen';
+import GestionSolicitudesScreen from '../screens/solicitudes/GestionSolicitudesScreen';
 
 // Pantallas de objetos encontrados desarrolladas por Geovanny.
 import InicioScreen from '../screens/objetos/InicioScreen';
@@ -92,6 +93,9 @@ export default function AppNavigator() {
                   }}
                 />
 
+                <Stack.Screen name="GestionSolicitudes" component={GestionSolicitudesScreen} options={{ title: 'Solicitudes' }} />
+                <Stack.Screen name="HistorialEntregas" component={GestionSolicitudesScreen} options={{ title: 'Entregas' }} />
+
                 {/* ESCRITURA: publicar un objeto encontrado. */}
                 <Stack.Screen
                   name="PublicarObjeto"
@@ -143,10 +147,6 @@ export default function AppNavigator() {
 
               </>
             )}
-
-            {/* Integración futura de Mateo:
-                panel administrativo, gestión de solicitudes
-                e historial de entregas. */}
 
           </>
 

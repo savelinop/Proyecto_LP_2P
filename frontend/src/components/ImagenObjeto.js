@@ -10,9 +10,12 @@ export default function ImagenObjeto({ objeto, style, tamanoIcono = 32 }) {
   if (objeto.foto) {
     return (
       <Image
-        source={{ uri: objeto.foto }}
+        // Las fotos publicadas son una ruta; las de prueba, un recurso local.
+        source={
+          typeof objeto.foto === 'string' ? { uri: objeto.foto } : objeto.foto
+        }
         style={[styles.imagen, style]}
-        resizeMode="cover"
+        resizeMode="contain"
         accessibilityLabel={`Fotografía de ${objeto.nombre}`}
       />
     );
